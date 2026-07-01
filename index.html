@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Media KKA - SDN 2 RANCANGKENCONO | Diagram Batang & Diagram Gambar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   VARIABEL WARNA & FONT (nuansa pastel ceria)
+========================================================= */
+:root{
+  --biru:#8ecae6; --biru-muda:#d7f0fb;
+  --hijau:#95d5b2; --hijau-muda:#e2f7ec;
+  --kuning:#ffe066; --kuning-muda:#fff6d6;
+  --oranye:#ffb56b; --oranye-muda:#ffe9d6;
+  --ungu:#c9a8f0; --ungu-muda:#f0e6ff;
+  --merah:#ff8fa3; --merah-muda:#ffe2e8;
+  --ink:#3d3060; --ink-soft:#6b5f8f;
+  --white:#ffffff;
+  --radius-lg:26px; --radius-md:18px; --radius-sm:12px;
+  --shadow:0 10px 28px rgba(80,60,140,.15);
+  --shadow-sm:0 5px 14px rgba(80,60,140,.12);
+  --font-head:'Baloo 2','Poppins',sans-serif;
+  --font-body:'Nunito','Poppins',sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; min-height:100vh; color:var(--ink); font-family:var(--font-body);
+  background:linear-gradient(120deg,var(--biru-muda),var(--ungu-muda) 35%,var(--kuning-muda) 70%,var(--hijau-muda));
+  background-size:300% 300%;
+  animation:bgShift 22s ease infinite;
+  overflow-x:hidden;
+}
+@keyframes bgShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+h1,h2,h3,h4{font-family:var(--font-head); margin:0; color:var(--ink);}
+button{font-family:inherit; cursor:pointer;}
+img{max-width:100%; display:block;}
+p{line-height:1.6;}
+
+/* =========================================================
+   DEKORASI LATAR (awan, balon, matahari, alat tulis)
+========================================================= */
+.deco-layer{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;}
+.deco{position:absolute; font-size:42px; opacity:.75; animation:floaty 6s ease-in-out infinite;}
+.deco.sun{top:6%; right:6%; font-size:64px; animation-duration:9s;}
+.deco.cloud{font-size:52px; opacity:.65;}
+.deco.c1{top:12%; left:4%; animation-duration:8s;}
+.deco.c2{top:20%; right:16%; animation-duration:10s; animation-delay:1s;}
+.deco.balloon{font-size:46px;}
+.deco.b1{bottom:10%; left:6%; animation-duration:7s;}
+.deco.b2{bottom:18%; right:8%; animation-duration:8.5s; animation-delay:.6s;}
+.deco.book{top:45%; left:2%; font-size:38px; animation-duration:7.5s;}
+.deco.pencil{top:60%; right:3%; font-size:38px; animation-duration:6.5s;}
+.deco.ruler{bottom:35%; left:45%; font-size:34px; opacity:.4; animation-duration:9.5s;}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-18px) rotate(6deg);}}
+
+/* =========================================================
+   HEADER / TOPBAR
+========================================================= */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.9); backdrop-filter:blur(8px);
+  border-bottom:3px solid #fff; box-shadow:0 4px 16px rgba(80,60,140,.1);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:10px 18px; flex-wrap:wrap;
+}
+.topbar-left{display:flex; align-items:center; gap:10px;}
+.topbar-left img, .logo-fallback{
+  width:48px; height:48px; border-radius:14px; object-fit:cover; box-shadow:var(--shadow-sm); flex-shrink:0;
+}
+.logo-fallback{display:flex; align-items:center; justify-content:center; font-size:22px; background:linear-gradient(135deg,var(--biru),var(--ungu));}
+.brand-text h1{font-size:16px; font-weight:700; line-height:1.2;}
+.brand-text span{font-size:11.5px; color:var(--ink-soft); font-weight:700;}
+.topbar-nav{display:flex; gap:6px; background:#F1EFFB; padding:5px; border-radius:999px; flex-wrap:wrap;}
+.tnav-btn{border:none; background:transparent; color:var(--ink-soft); font-weight:800; font-size:12.5px; padding:8px 13px; border-radius:999px; transition:.2s;}
+.tnav-btn.active{background:var(--ink); color:#fff; box-shadow:var(--shadow-sm);}
+.topbar-tools{display:flex; gap:8px;}
+.topbar-tools button{
+  width:38px; height:38px; border-radius:50%; border:none; background:#F1EFFB; font-size:16px;
+  box-shadow:var(--shadow-sm); transition:.2s;
+}
+.topbar-tools button:hover{transform:scale(1.08);}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+.progress-wrap{max-width:900px; margin:14px auto 0; padding:0 18px; display:flex; align-items:center; gap:12px; position:relative; z-index:1;}
+.progress-track{flex:1; height:12px; background:#fff; border-radius:999px; box-shadow:inset 0 0 0 2px #EAE5FA; overflow:hidden;}
+.progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--hijau),var(--biru),var(--ungu)); border-radius:999px; transition:width .5s ease;}
+.progress-label{font-size:12px; font-weight:800; color:var(--ink-soft); white-space:nowrap;}
+
+/* =========================================================
+   STAGE / PAGE TRANSITIONS
+========================================================= */
+main#stage{max-width:900px; margin:18px auto 30px; padding:0 18px; position:relative; z-index:1; min-height:50vh;}
+.page{
+  background:rgba(255,255,255,.92); border-radius:var(--radius-lg); box-shadow:var(--shadow);
+  padding:28px 24px; animation:none;
+}
+.slide-in-next .page{animation:slideNext .45s ease;}
+.slide-in-prev .page{animation:slidePrev .45s ease;}
+@keyframes slideNext{from{opacity:0; transform:translateX(40px);} to{opacity:1; transform:translateX(0);}}
+@keyframes slidePrev{from{opacity:0; transform:translateX(-40px);} to{opacity:1; transform:translateX(0);}}
+
+/* =========================================================
+   COVER PAGE
+========================================================= */
+.cover{text-align:center;}
+.cover-illust{display:flex; align-items:center; justify-content:center; gap:10px; font-size:64px; margin-bottom:6px;}
+.cover-illust .kid{display:inline-block; animation:wiggle 2.6s ease-in-out infinite;}
+.cover-illust .girl{animation-delay:.3s;}
+.cover-illust .cover-books{font-size:34px; align-self:flex-end;}
+@keyframes wiggle{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+.cover-title{font-size:26px; margin-top:6px; color:var(--ink);}
+.cover-sub{font-size:15.5px; color:var(--ink-soft); font-weight:700; margin-top:8px;}
+.name-box{max-width:340px; margin:20px auto 0; text-align:left;}
+.name-box label{font-size:12.5px; font-weight:800; color:var(--ink-soft); display:block; margin-bottom:5px;}
+.name-box input{
+  width:100%; padding:11px 14px; border-radius:var(--radius-sm); border:2px solid #EAE5FA;
+  font-size:14.5px; font-family:inherit; font-weight:700; color:var(--ink);
+}
+.name-box input:focus{outline:none; border-color:var(--ungu);}
+.start-btn{
+  margin-top:24px; border:none; background:linear-gradient(120deg,var(--oranye),var(--merah));
+  color:#fff; font-weight:800; font-size:16px; padding:15px 34px; border-radius:999px;
+  box-shadow:0 10px 22px rgba(255,143,163,.4); animation:pulseBtn 1.8s ease-in-out infinite;
+}
+.start-btn:hover{transform:translateY(-3px) scale(1.03);}
+@keyframes pulseBtn{0%,100%{box-shadow:0 10px 22px rgba(255,143,163,.4);}50%{box-shadow:0 14px 30px rgba(255,143,163,.65);}}
+
+/* =========================================================
+   MATERI CARDS
+========================================================= */
+.materi-tag{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+  padding:6px 14px; border-radius:999px; margin-bottom:12px;}
+.tag-batang{background:var(--biru-muda); color:#1a6f96;}
+.tag-gambar{background:var(--ungu-muda); color:#6a3fc4;}
+.materi-title{font-size:22px; margin-bottom:10px;}
+.materi-text{font-size:15px; color:var(--ink-soft); margin-bottom:14px;}
+.ciri-list{list-style:none; padding:0; margin:0 0 18px; display:grid; gap:8px;}
+.ciri-list li{
+  background:#F8F7FF; border-radius:var(--radius-sm); padding:10px 14px; font-size:14px; font-weight:700;
+  display:flex; align-items:center; gap:8px;
+}
+.info-box{
+  background:var(--kuning-muda); border:2px dashed #F0C93D; border-radius:var(--radius-md);
+  padding:14px 16px; margin-top:16px; font-size:14px;
+}
+.info-box b{color:#8a6a00;}
+
+/* Diagram batang */
+.bar-chart{display:flex; align-items:flex-end; justify-content:center; gap:18px; margin:18px 0; padding:16px 10px 4px;
+  background:#F7F8FF; border-radius:var(--radius-md); flex-wrap:wrap;}
+.bar-col{display:flex; flex-direction:column; align-items:center; gap:6px;}
+.bar-val{font-weight:800; font-size:13px; color:var(--ink);}
+.bar{width:38px; border-radius:10px 10px 4px 4px; box-shadow:var(--shadow-sm); transition:height .5s ease;}
+.bar-label{font-size:12px; font-weight:700; color:var(--ink-soft); text-align:center; max-width:64px;}
+
+/* Piktogram */
+.picto-chart{background:#F7F8FF; border-radius:var(--radius-md); padding:16px; margin:18px 0;}
+.picto-row{display:flex; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap;}
+.picto-label{font-size:13.5px; font-weight:800; min-width:110px;}
+.picto-icons{display:flex; gap:4px; flex-wrap:wrap;}
+.picto-icon{font-size:22px;}
+.picto-icon.half{opacity:.5; clip-path:inset(0 50% 0 0);}
+.picto-key{font-size:12px; font-weight:700; color:var(--ink-soft); margin-top:6px; border-top:1px dashed #ddd; padding-top:8px;}
+
+/* =========================================================
+   PERBANDINGAN
+========================================================= */
+.compare-grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px;}
+@media(min-width:700px){.compare-grid{grid-template-columns:1fr 1fr;}}
+.compare-card{border-radius:var(--radius-md); padding:16px; box-shadow:var(--shadow-sm);}
+.compare-card.cb{background:var(--biru-muda);}
+.compare-card.cg{background:var(--ungu-muda);}
+.compare-card h4{font-size:16px; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+.compare-card .row{background:rgba(255,255,255,.7); border-radius:var(--radius-sm); padding:9px 12px; margin-bottom:8px; font-size:13.5px;}
+.compare-card .row b{display:block; font-size:11.5px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:2px;}
+
+/* =========================================================
+   KUIS (umum)
+========================================================= */
+.quiz-page h3{font-size:17px; margin:10px 0 6px;}
+.quiz-tag{display:inline-block; font-size:12px; font-weight:800; background:var(--hijau-muda); color:#1a7a4c;
+  padding:6px 14px; border-radius:999px; margin-bottom:6px;}
+.quiz-question{font-size:15.5px; font-weight:800; margin:12px 0;}
+.quiz-options{display:flex; flex-direction:column; gap:10px; margin-top:10px;}
+.opt-btn{
+  border:2px solid #ECEAF7; background:#FBFBFE; border-radius:var(--radius-md); padding:12px 16px;
+  font-size:14.5px; font-weight:700; color:var(--ink); text-align:left; transition:.18s;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--ungu); transform:translateX(3px);}
+.opt-btn:disabled{cursor:default;}
+.opt-btn.correct{background:var(--hijau-muda); border-color:#2fae6e; color:#1a7a4c; animation:pop .4s ease;}
+.opt-btn.wrong{background:var(--merah-muda); border-color:#e5495f; color:#b4262b; animation:shake .4s ease;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.03);}100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
+.quiz-feedback{margin-top:14px; font-size:14px; font-weight:800; padding:10px 14px; border-radius:var(--radius-sm); display:none;}
+.quiz-feedback.show{display:block; animation:fadeUp .3s ease;}
+.quiz-feedback.good{background:var(--hijau-muda); color:#1a7a4c;}
+.quiz-feedback.bad{background:var(--merah-muda); color:#b4262b;}
+.quiz-feedback.info{background:#EEF1FF; color:var(--ink-soft);}
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+/* hitung */
+.hitung-box{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+.hitung-box input{
+  flex:1; min-width:140px; padding:11px 14px; border-radius:var(--radius-sm); border:2px solid #ECEAF7;
+  font-size:15px; font-weight:800; font-family:inherit;
+}
+.hitung-box input:focus{outline:none; border-color:var(--ungu);}
+.hitung-box button{min-width:150px;}
+
+/* drag & drop (klik pilih -> klik target) */
+.drag-hint{font-size:12.5px; color:var(--ink-soft); font-weight:700; margin-bottom:10px;}
+.drag-items{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
+.drag-chip{
+  background:var(--kuning-muda); border:2px solid #F0C93D; border-radius:999px; padding:9px 16px;
+  font-size:13.5px; font-weight:800; transition:.2s;
+}
+.drag-chip.selected{background:var(--oranye); color:#fff; border-color:var(--oranye); transform:scale(1.05);}
+.drag-chip.placed{opacity:.35; pointer-events:none;}
+.drop-zones{display:grid; gap:10px;}
+.drop-zone{
+  background:#F7F8FF; border:2px dashed #cfd0ee; border-radius:var(--radius-md); padding:12px 14px;
+  font-size:13.5px; color:var(--ink-soft); font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.drop-zone.filled{border-style:solid; border-color:var(--hijau);}
+.drop-zone.wrongfill{border-color:var(--merah);}
+.drop-slot{
+  min-width:120px; text-align:center; background:#fff; border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:800; color:var(--ink);
+}
+
+/* memory */
+.mem-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px;}
+@media(min-width:520px){.mem-grid{grid-template-columns:repeat(3,110px); justify-content:center;}}
+.mem-card{
+  aspect-ratio:1/1; border-radius:var(--radius-md); border:none; background:linear-gradient(135deg,var(--ungu),var(--biru));
+  color:#fff; font-size:26px; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);
+  transition:transform .3s;
+}
+.mem-card.flipped, .mem-card.matched{background:#fff; color:var(--ink); border:2px solid var(--ungu); font-size:14px; font-weight:800; padding:6px; text-align:center;}
+.mem-card.matched{background:var(--hijau-muda); border-color:var(--hijau);}
+
+/* timed */
+.timer-track{height:12px; background:#F1EFFB; border-radius:999px; margin:12px 0; overflow:hidden;}
+.timer-fill{height:100%; width:100%; background:linear-gradient(90deg,var(--hijau),var(--kuning),var(--merah)); border-radius:999px; transition:width .1s linear;}
+
+/* cari beda */
+.beda-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; max-width:340px;}
+.beda-cell{background:#F7F8FF; border:2px solid #ECEAF7; border-radius:var(--radius-md); padding:14px 6px; transition:.2s;}
+.beda-cell:hover:not(:disabled){border-color:var(--ungu); transform:scale(1.04);}
+.mini-bars{display:flex; align-items:flex-end; justify-content:center; gap:4px; height:34px;}
+.mini-bars span{width:7px; border-radius:3px 3px 0 0; background:var(--biru);}
+.mini-bars span:nth-child(1){height:16px;}
+.mini-bars span:nth-child(2){height:26px;}
+.mini-bars span:nth-child(3){height:20px;}
+.mini-bars.variant span{background:var(--merah);}
+.mini-bars.variant span:nth-child(2){height:14px;}
+.beda-cell.pick-correct{background:var(--hijau-muda); border-color:var(--hijau);}
+.beda-cell.pick-wrong{background:var(--merah-muda); border-color:var(--merah); animation:shake .4s ease;}
+
+/* =========================================================
+   HASIL
+========================================================= */
+.result-page{text-align:center;}
+.result-score{font-family:var(--font-head); font-size:56px; font-weight:800; color:var(--ungu); margin:10px 0;}
+.result-stars{font-size:30px; letter-spacing:4px; margin-bottom:10px;}
+.result-msg{font-size:15.5px; font-weight:700; color:var(--ink-soft); max-width:480px; margin:0 auto 8px;}
+.result-detail{font-size:13.5px; color:var(--ink-soft); margin-bottom:18px;}
+.result-page .opt-btn{display:inline-block; margin:6px;}
+
+/* konfeti */
+#confettiLayer{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:300;}
+.confetti-piece{position:absolute; top:-20px; width:10px; height:16px; border-radius:3px; animation:confettiFall linear forwards;}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(540deg); opacity:.9;}}
+
+/* sertifikat */
+.cert-modal{position:fixed; inset:0; background:rgba(61,48,96,.55); display:none; align-items:center; justify-content:center; z-index:400; padding:20px;}
+.cert-modal.open{display:flex;}
+.cert-card{
+  background:#fffdf5; border:10px solid var(--kuning); border-radius:var(--radius-lg); max-width:560px; width:100%;
+  padding:34px 28px; text-align:center; box-shadow:var(--shadow); position:relative;
+}
+.cert-card h2{font-size:22px; color:var(--ink); margin-bottom:4px;}
+.cert-card .cert-sub{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:800;}
+.cert-card .cert-name{font-size:28px; margin:18px 0 6px; color:var(--ungu); font-family:var(--font-head);}
+.cert-card .cert-body{font-size:14px; color:var(--ink-soft); margin-bottom:16px;}
+.cert-card .cert-foot{display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--ink-soft); margin-top:22px;}
+.cert-print-btn{margin-top:18px; border:none; background:linear-gradient(120deg,var(--hijau),var(--biru)); color:#fff; font-weight:800; padding:11px 26px; border-radius:999px; box-shadow:var(--shadow-sm);}
+.cert-close{position:absolute; top:12px; right:12px; border:none; background:#F1EFFB; width:32px; height:32px; border-radius:50%; font-weight:800;}
+
+@media print{
+  body.cert-open > *:not(#certModal){display:none !important;}
+  #certModal{position:static !important; background:none !important; display:block !important;}
+  .cert-close, .cert-print-btn{display:none !important;}
+}
+
+/* =========================================================
+   BOTTOM NAV
+========================================================= */
+.bottom-nav{max-width:900px; margin:0 auto 20px; padding:0 18px; display:flex; gap:10px; justify-content:space-between; position:relative; z-index:1; flex-wrap:wrap;}
+.bottom-nav.hidden{display:none;}
+.bn-btn{border:none; border-radius:999px; padding:12px 20px; font-weight:800; font-size:13.5px; background:#fff; color:var(--ink); box-shadow:var(--shadow-sm); transition:.2s;}
+.bn-btn:disabled{opacity:.4;}
+.bn-btn:hover:not(:disabled){transform:translateY(-2px);}
+.bn-btn.primary{background:linear-gradient(120deg,var(--biru),var(--ungu)); color:#fff;}
+.bn-btn.reset{background:var(--merah-muda); color:#b4262b;}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.site-footer{
+  background:rgba(255,255,255,.9); border-top:3px solid #fff; padding:16px 20px; display:flex; align-items:center; gap:12px;
+  position:relative; z-index:1; flex-wrap:wrap;
+}
+.site-footer img, .foot-fallback{width:44px; height:44px; border-radius:50%; object-fit:cover; box-shadow:var(--shadow-sm);}
+.foot-fallback{display:flex; align-items:center; justify-content:center; font-size:19px; background:linear-gradient(135deg,var(--ungu),var(--hijau)); color:#fff;}
+.site-footer strong{font-size:14px; display:block;}
+.site-footer small{font-size:12px; color:var(--ink-soft);}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(max-width:600px){
+  .brand-text h1{font-size:13.5px;}
+  .cover-title{font-size:21px;}
+  .bar{width:28px;}
+  .page{padding:20px 16px;}
+  .topbar-nav .tnav-btn{font-size:11px; padding:7px 10px;}
+  .deco{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="deco-layer">
+  <span class="deco sun">☀️</span>
+  <span class="deco cloud c1">☁️</span>
+  <span class="deco cloud c2">☁️</span>
+  <span class="deco balloon b1">🎈</span>
+  <span class="deco balloon b2">🎈</span>
+  <span class="deco book">📚</span>
+  <span class="deco pencil">✏️</span>
+  <span class="deco ruler">📐</span>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="topbar">
+  <div class="topbar-left">
+    <img src="LOGO.png" alt="Logo Sekolah" onerror="imgFallback(this,'logo-fallback','🏫')">
+    <div class="brand-text">
+      <h1>Media KKA - SDN 2 RANCANGKENCONO</h1>
+      <span>Diagram Batang &amp; Diagram Gambar • Kelas 4 SD</span>
+    </div>
+  </div>
+  <nav class="topbar-nav">
+    <button class="tnav-btn" data-group="beranda">🏠 Beranda</button>
+    <button class="tnav-btn" data-group="materi">📘 Materi</button>
+    <button class="tnav-btn" data-group="kuis">🎯 Kuis</button>
+    <button class="tnav-btn" data-group="hasil">🏆 Hasil</button>
+  </nav>
+  <div class="topbar-tools">
+    <button id="musicBtn" title="Musik latar">🔈</button>
+    <button id="fsBtn" title="Layar penuh">⛶</button>
+  </div>
+</header>
+
+<!-- ===================== PROGRESS ===================== -->
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label" id="progressLabel">Langkah 1 dari 12</span>
+</div>
+
+<!-- ===================== STAGE (SPA) ===================== -->
+<main id="stage"></main>
+
+<!-- ===================== BOTTOM NAV ===================== -->
+<div class="bottom-nav" id="bottomNav">
+  <button id="btnPrev" class="bn-btn">◀ Sebelumnya</button>
+  <button id="btnReset" class="bn-btn reset">🔄 Reset Kuis</button>
+  <button id="btnNext" class="bn-btn primary">Selanjutnya ▶</button>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <img src="RISA.jpg" alt="Foto Bu Risa" onerror="imgFallback(this,'foot-fallback','👩‍🏫')">
+  <div>
+    <strong>Dikembangkan oleh: BU RISA</strong>
+    <small>SDN 2 Rancangkencono — Media Pembelajaran Interaktif</small>
+  </div>
+</footer>
+
+<div id="confettiLayer"></div>
+
+<!-- ===================== SERTIFIKAT ===================== -->
+<div class="cert-modal" id="certModal">
+  <div class="cert-card" id="certCard"></div>
+</div>
+
+<script>
+/* =========================================================
+   1. FUNGSI BANTU (fallback gambar, audio)
+========================================================= */
+// Menampilkan ikon pengganti jika file gambar logo/foto belum tersedia
+function imgFallback(img, className, emoji){
+  img.onerror = null;
+  img.style.display = 'none';
+  const div = document.createElement('div');
+  div.className = className;
+  div.textContent = emoji;
+  img.insertAdjacentElement('afterend', div);
+}
+
+// Web Audio API sederhana untuk efek suara & musik latar (tanpa file eksternal, tetap offline)
+let audioCtx = null;
+function getCtx(){
+  if(!audioCtx){ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+  return audioCtx;
+}
+function beep(freq, dur, type='sine', vol=0.15, delay=0){
+  try{
+    const c = getCtx();
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type; o.frequency.value = freq;
+    o.connect(g); g.connect(c.destination);
+    const t = c.currentTime + delay;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur + 0.03);
+  }catch(e){ /* audio tidak tersedia, abaikan */ }
+}
+function playCorrect(){ beep(523,0.15); beep(784,0.18,'sine',0.15,0.15); }
+function playWrong(){ beep(180,0.3,'sawtooth',0.12); }
+
+// Musik latar: melodi pendek yang diulang-ulang, lembut
+const MUSIC_NOTES = [392,440,523,659,523,440];
+let musicStep = 0, musicTimer = null;
+function startMusic(){
+  if(musicTimer) return;
+  musicTimer = setInterval(()=>{
+    beep(MUSIC_NOTES[musicStep % MUSIC_NOTES.length], 0.35, 'triangle', 0.05);
+    musicStep++;
+  }, 450);
+}
+function stopMusic(){ clearInterval(musicTimer); musicTimer = null; }
+
+/* =========================================================
+   2. STATE & LOCAL STORAGE (progres belajar tersimpan)
+========================================================= */
+const STORAGE_KEY = 'kkaDiagramProgress';
+let state = { idx:0, name:'', correctCount:0, answered:{}, musicOn:false };
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) state = Object.assign(state, JSON.parse(raw));
+  }catch(e){ console.warn('Progres tidak dapat dimuat', e); }
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn('Progres tidak dapat disimpan', e); }
+}
+
+/* =========================================================
+   3. DATA MATERI
+========================================================= */
+const FRUIT_DATA = [
+  { name:'Apel',   emoji:'🍎', value:8,  color:'var(--merah)' },
+  { name:'Jeruk',  emoji:'🍊', value:5,  color:'var(--oranye)' },
+  { name:'Mangga', emoji:'🥭', value:10, color:'var(--kuning)' },
+  { name:'Pisang', emoji:'🍌', value:6,  color:'var(--hijau)' }
+];
+const PICTOGRAM_SCALE = 2; // 1 gambar mewakili 2 anak
+
+function barChartHTML(data){
+  const max = Math.max(...data.map(d=>d.value));
+  const cols = data.map(d=>{
+    const h = Math.round((d.value/max)*130) + 20;
+    return '<div class="bar-col"><div class="bar-val">'+d.value+'</div>'
+      + '<div class="bar" style="height:'+h+'px; background:'+d.color+'"></div>'
+      + '<div class="bar-label">'+d.emoji+' '+d.name+'</div></div>';
+  }).join('');
+  return '<div class="bar-chart">'+cols+'</div>';
+}
+
+function pictogramHTML(data, scale){
+  const rows = data.map(d=>{
+    const count = d.value/scale;
+    const full = Math.floor(count);
+    const half = count % 1 !== 0;
+    let icons = '';
+    for(let i=0;i<full;i++) icons += '<span class="picto-icon">'+d.emoji+'</span>';
+    if(half) icons += '<span class="picto-icon half">'+d.emoji+'</span>';
+    return '<div class="picto-row"><div class="picto-label">'+d.emoji+' '+d.name+'</div><div class="picto-icons">'+icons+'</div></div>';
+  }).join('');
+  return '<div class="picto-chart">'+rows+'<div class="picto-key">Keterangan: 1 gambar = '+scale+' anak</div></div>';
+}
+
+/* =========================================================
+   4. HALAMAN: BERANDA (COVER)
+========================================================= */
+function renderBeranda(){
+  return `
+  <section class="page cover">
+    <div class="cover-illust">
+      <span class="kid boy">🧑‍🎓</span>
+      <span class="kid girl">👧</span>
+      <span class="cover-books">📚✏️📐</span>
+    </div>
+    <h2 class="cover-title">Belajar Diagram Batang dan Diagram Gambar</h2>
+    <p class="cover-sub">Yuk Belajar Matematika dengan Cara Menyenangkan!</p>
+    <div class="name-box">
+      <label for="nameInput">Tulis namamu dulu, ya:</label>
+      <input type="text" id="nameInput" placeholder="Nama kamu..." value="${state.name || ''}">
+    </div>
+    <button id="startBtn" class="start-btn">🚀 Mulai Belajar</button>
+  </section>`;
+}
+function afterBeranda(){
+  const nameInput = document.getElementById('nameInput');
+  nameInput.addEventListener('input', ()=>{ state.name = nameInput.value; saveState(); });
+  document.getElementById('startBtn').addEventListener('click', ()=> goTo(1,'next'));
+}
+
+/* =========================================================
+   5. HALAMAN MATERI: DIAGRAM BATANG
+========================================================= */
+function renderMateriBatang(){
+  return `
+  <section class="page">
+    <span class="materi-tag tag-batang">📊 Materi 1</span>
+    <h3 class="materi-title">Mengenal Diagram Batang</h3>
+    <p class="materi-text">Diagram batang adalah cara menampilkan data menggunakan <b>batang berbentuk persegi panjang</b>. Semakin tinggi batangnya, semakin besar jumlah datanya. Diagram ini memudahkan kita membandingkan beberapa data sekaligus.</p>
+    <ul class="ciri-list">
+      <li>📏 Memiliki sumbu mendatar (X) dan sumbu tegak (Y)</li>
+      <li>📐 Tinggi batang menunjukkan jumlah/nilai data</li>
+      <li>🎨 Setiap batang biasanya diberi warna berbeda</li>
+      <li>🔍 Mudah untuk membandingkan antar kategori</li>
+    </ul>
+    <p class="materi-text"><b>Contoh:</b> Data buah favorit siswa kelas 4:</p>
+    ${barChartHTML(FRUIT_DATA)}
+    <div class="info-box"><b>🤔 Tahukah kamu?</b> Diagram batang pertama kali dipopulerkan oleh William Playfair pada tahun 1786 untuk menampilkan data ekonomi!</div>
+  </section>`;
+}
+
+/* =========================================================
+   6. HALAMAN MATERI: DIAGRAM GAMBAR (PIKTOGRAM)
+========================================================= */
+function renderMateriGambar(){
+  return `
+  <section class="page">
+    <span class="materi-tag tag-gambar">🖼️ Materi 2</span>
+    <h3 class="materi-title">Mengenal Diagram Gambar (Piktogram)</h3>
+    <p class="materi-text">Diagram gambar atau <b>piktogram</b> menampilkan data menggunakan simbol atau gambar. Setiap gambar mewakili jumlah tertentu, sesuai dengan kunci/skala yang tertulis.</p>
+    <p class="materi-text"><b>Contoh:</b> Data buah favorit yang sama, ditampilkan dengan piktogram (1 gambar = ${PICTOGRAM_SCALE} anak):</p>
+    ${pictogramHTML(FRUIT_DATA, PICTOGRAM_SCALE)}
+    <p class="materi-text" style="margin-top:14px;"><b>💡 Tips membaca diagram gambar:</b></p>
+    <ul class="ciri-list">
+      <li>🔑 Perhatikan dulu kunci/skala gambar sebelum menghitung</li>
+      <li>🖼️ Hitung gambar utuh dan gambar setengah dengan teliti</li>
+      <li>✖️ Kalikan jumlah gambar dengan nilai skalanya</li>
+    </ul>
+    <div class="info-box"><b>🤔 Tahukah kamu?</b> Piktogram sering dipakai pada rambu lalu lintas dan papan petunjuk karena mudah dipahami tanpa perlu membaca tulisan!</div>
+  </section>`;
+}
+
+/* =========================================================
+   7. HALAMAN PERBANDINGAN
+========================================================= */
+function renderPerbandingan(){
+  return `
+  <section class="page">
+    <span class="materi-tag tag-batang">⚖️ Perbandingan</span>
+    <h3 class="materi-title">Diagram Batang vs Diagram Gambar</h3>
+    <div class="compare-grid">
+      <div class="compare-card cb">
+        <h4>📊 Diagram Batang</h4>
+        <div class="row"><b>Bentuk</b>Batang persegi panjang dengan tinggi berbeda-beda</div>
+        <div class="row"><b>Cara membaca</b>Lihat tinggi batang lalu cocokkan dengan sumbu angka</div>
+        <div class="row"><b>Kelebihan</b>👍 Sangat akurat, mudah membandingkan data besar</div>
+        <div class="row"><b>Kekurangan</b>👎 Kurang menarik secara visual untuk anak kecil</div>
+      </div>
+      <div class="compare-card cg">
+        <h4>🖼️ Diagram Gambar</h4>
+        <div class="row"><b>Bentuk</b>Kumpulan simbol/gambar yang mewakili jumlah data</div>
+        <div class="row"><b>Cara membaca</b>Hitung jumlah gambar lalu kalikan dengan skala</div>
+        <div class="row"><b>Kelebihan</b>👍 Lebih menarik dan mudah dipahami secara visual</div>
+        <div class="row"><b>Kekurangan</b>👎 Kurang akurat untuk data dengan angka pecahan</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* =========================================================
+   8. HELPER PENILAIAN KUIS
+========================================================= */
+function finalizeAnswer(stepId, correct, clickedBtn, allBtnsList, feedbackId, message){
+  if(state.answered[stepId] !== undefined) return; // sudah dijawab sebelumnya
+  state.answered[stepId] = correct;
+  if(correct) state.correctCount++;
+  saveState();
+  if(allBtnsList) allBtnsList.forEach(b => b.disabled = true);
+  if(clickedBtn) clickedBtn.classList.add(correct ? 'correct' : 'wrong');
+  const fb = document.getElementById(feedbackId);
+  if(fb){ fb.textContent = message; fb.className = 'quiz-feedback show ' + (correct ? 'good' : 'bad'); }
+  correct ? playCorrect() : playWrong();
+}
+function alreadyAnsweredNote(feedbackId, correct){
+  const fb = document.getElementById(feedbackId);
+  if(fb){
+    fb.textContent = correct ? '✅ Kamu sudah menjawab BENAR pada tantangan ini.' : '❌ Kamu sudah mencoba tantangan ini. Yuk cek jawaban yang tepat pada materi!';
+    fb.className = 'quiz-feedback show ' + (correct ? 'good' : 'bad');
+  }
+}
+
+/* =========================================================
+   9. KUIS 1 - PILIHAN GANDA
+========================================================= */
+function renderKuisPG(){
+  const done = state.answered['kuis-pg'];
+  return `
+  <section class="page quiz-page">
+    <span class="quiz-tag">1️⃣ Pilihan Ganda</span>
+    <h3>Perhatikan diagram batang berikut, lalu jawab pertanyaannya!</h3>
+    ${barChartHTML(FRUIT_DATA)}
+    <p class="quiz-question">Buah apa yang paling disukai teman-teman di kelas?</p>
+    <div class="quiz-options" id="pgOptions">
+      ${FRUIT_DATA.map(d=>`<button class="opt-btn" data-val="${d.name}" ${done!==undefined?'disabled':''}>${d.name}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="pgFeedback"></div>
+  </section>`;
+}
+function afterKuisPG(){
+  if(state.answered['kuis-pg'] !== undefined){ alreadyAnsweredNote('pgFeedback', state.answered['kuis-pg']); return; }
+  const btns = document.querySelectorAll('#pgOptions .opt-btn');
+  btns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const correct = btn.dataset.val === 'Mangga';
+      const msg = correct ? '✅ Benar! Mangga paling disukai dengan 10 anak.' : '❌ Belum tepat. Coba lihat batang yang paling tinggi ya!';
+      finalizeAnswer('kuis-pg', correct, btn, btns, 'pgFeedback', msg);
+    });
+  });
+}
+
+/* =========================================================
+   10. KUIS 2 - BENAR / SALAH
+========================================================= */
+function renderKuisBS(){
+  const done = state.answered['kuis-bs'];
+  return `
+  <section class="page quiz-page">
+    <span class="quiz-tag">2️⃣ Benar atau Salah</span>
+    <h3>Bacalah pernyataan berikut dengan teliti!</h3>
+    <p class="quiz-question">"Diagram gambar (piktogram) menggunakan gambar atau simbol untuk mewakili jumlah data."</p>
+    <div class="quiz-options" id="bsOptions">
+      <button class="opt-btn" data-val="benar" ${done!==undefined?'disabled':''}>✅ Benar</button>
+      <button class="opt-btn" data-val="salah" ${done!==undefined?'disabled':''}>❌ Salah</button>
+    </div>
+    <div class="quiz-feedback" id="bsFeedback"></div>
+  </section>`;
+}
+function afterKuisBS(){
+  if(state.answered['kuis-bs'] !== undefined){ alreadyAnsweredNote('bsFeedback', state.answered['kuis-bs']); return; }
+  const btns = document.querySelectorAll('#bsOptions .opt-btn');
+  btns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const correct = btn.dataset.val === 'benar';
+      const msg = correct ? '✅ Benar sekali! Piktogram memang menggunakan gambar sebagai simbol.' : '❌ Kurang tepat. Pernyataan itu sebenarnya BENAR.';
+      finalizeAnswer('kuis-bs', correct, btn, btns, 'bsFeedback', msg);
+    });
+  });
+}
+
+/* =========================================================
+   11. KUIS 3 - MENGHITUNG DATA
+========================================================= */
+function renderKuisHitung(){
+  const done = state.answered['kuis-hitung'];
+  const subset = FRUIT_DATA.slice(0,2); // Apel & Jeruk
+  return `
+  <section class="page quiz-page">
+    <span class="quiz-tag">3️⃣ Menghitung Data</span>
+    <h3>Perhatikan diagram gambar berikut!</h3>
+    ${pictogramHTML(subset, PICTOGRAM_SCALE)}
+    <p class="quiz-question">Berapa jumlah total siswa yang menyukai Apel dan Jeruk?</p>
+    <div class="hitung-box">
+      <input type="number" id="hitungInput" placeholder="Tulis jawabanmu" ${done!==undefined?'disabled':''}>
+      <button id="hitungCheck" class="opt-btn" ${done!==undefined?'disabled':''}>Cek Jawaban</button>
+    </div>
+    <div class="quiz-feedback" id="hitungFeedback"></div>
+  </section>`;
+}
+function afterKuisHitung(){
+  if(state.answered['kuis-hitung'] !== undefined){ alreadyAnsweredNote('hitungFeedback', state.answered['kuis-hitung']); return; }
+  const btn = document.getElementById('hitungCheck');
+  const input = document.getElementById('hitungInput');
+  btn.addEventListener('click', ()=>{
+    const val = parseInt(input.value, 10);
+    const correctVal = FRUIT_DATA[0].value + FRUIT_DATA[1].value; // 8 + 5
+    const correct = val === correctVal;
+    const msg = correct ? '✅ Tepat sekali! 8 + 5 = 13 anak.' : '❌ Belum tepat. Jawaban yang benar adalah '+correctVal+'.';
+    finalizeAnswer('kuis-hitung', correct, null, [btn, input], 'hitungFeedback', msg);
+    input.disabled = true; btn.disabled = true;
+  });
+}
+
+/* =========================================================
+   12. KUIS 4 - COCOKKAN (drag & drop / ketuk-pilih-ketuk-target)
+========================================================= */
+const DRAG_ITEMS = [
+  { id:'d1', label:'Diagram Batang', match:'z1' },
+  { id:'d2', label:'Piktogram', match:'z2' },
+  { id:'d3', label:'Sumbu Y', match:'z3' }
+];
+const DROP_ZONES = [
+  { id:'z1', text:'Menggunakan batang persegi panjang untuk menunjukkan data' },
+  { id:'z2', text:'Menggunakan gambar/simbol untuk menunjukkan data' },
+  { id:'z3', text:'Garis tegak yang menunjukkan jumlah data' }
+];
+let dragSelected = null;
+let dragPlacements = {}; // zoneId -> itemId
+
+function renderKuisDrag(){
+  const done = state.answered['kuis-drag'];
+  dragSelected = null;
+  dragPlacements = {};
+  return `
+  <section class="page quiz-page">
+    <span class="quiz-tag">4️⃣ Cocokkan Jawaban</span>
+    <h3>Pasangkan istilah dengan penjelasan yang tepat!</h3>
+    <p class="drag-hint">Ketuk salah satu kotak istilah, lalu ketuk kotak penjelasan yang sesuai.</p>
+    <div class="drag-items" id="dragItems">
+      ${DRAG_ITEMS.map(it=>`<button class="drag-chip" data-id="${it.id}" ${done!==undefined?'disabled':''}>${it.label}</button>`).join('')}
+    </div>
+    <div class="drop-zones" id="dropZones">
+      ${DROP_ZONES.map(z=>`<div class="drop-zone" data-id="${z.id}"><span>${z.text}</span><span class="drop-slot" id="slot-${z.id}">— kosong —</span></div>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="dragFeedback"></div>
+  </section>`;
+}
+function afterKuisDrag(){
+  if(state.answered['kuis-drag'] !== undefined){
+    // tampilkan hasil pasangan yang benar
+    DROP_ZONES.forEach(z=>{
+      const item = DRAG_ITEMS.find(d=>d.match===z.id);
+      const slot = document.getElementById('slot-'+z.id);
+      if(slot) slot.textContent = item.label;
+    });
+    alreadyAnsweredNote('dragFeedback', state.answered['kuis-drag']);
+    return;
+  }
+  const chips = document.querySelectorAll('#dragItems .drag-chip');
+  const zones = document.querySelectorAll('#dropZones .drop-zone');
+
+  chips.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      if(chip.classList.contains('placed')) return;
+      chips.forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      dragSelected = chip.dataset.id;
+    });
+  });
+
+  zones.forEach(zone=>{
+    zone.addEventListener('click', ()=>{
+      if(!dragSelected) return;
+      const zoneId = zone.dataset.id;
+      const chip = document.querySelector('.drag-chip[data-id="'+dragSelected+'"]');
+      const slot = document.getElementById('slot-'+zoneId);
+      slot.textContent = chip.textContent;
+      zone.classList.add('filled');
+      dragPlacements[zoneId] = dragSelected;
+      chip.classList.add('placed');
+      chip.classList.remove('selected');
+      dragSelected = null;
+
+      if(Object.keys(dragPlacements).length === DROP_ZONES.length){
+        // Semua sudah ditempatkan, periksa kebenaran
+        let allCorrect = true;
+        DROP_ZONES.forEach(z=>{
+          const placedItemId = dragPlacements[z.id];
+          const item = DRAG_ITEMS.find(d=>d.id===placedItemId);
+          const zoneEl = document.querySelector('.drop-zone[data-id="'+z.id+'"]');
+          if(item.match !== z.id){ allCorrect = false; zoneEl.classList.add('wrongfill'); }
+        });
+        const msg = allCorrect ? '✅ Semua pasangan benar! Kerja bagus.' : '❌ Ada pasangan yang belum tepat. Perhatikan lagi materinya ya.';
+        finalizeAnswer('kuis-drag', allCorrect, null, [], 'dragFeedback', msg);
+      }
+    });
+  });
+}
+
+/* =========================================================
+   13. KUIS 5 - MEMORY CARD
+========================================================= */
+const MEMORY_SET = [
+  { pairId:1, content:'Diagram Batang' },
+  { pairId:1, content:'📊' },
+  { pairId:2, content:'Piktogram' },
+  { pairId:2, content:'🖼️' },
+  { pairId:3, content:'Data' },
+  { pairId:3, content:'🔢' }
+];
+let memoryOrder = [];
+let memFlipped = [];
+let memMatched = 0;
+let memLock = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function renderKuisMemory(){
+  const done = state.answered['kuis-memory'];
+  memFlipped = []; memMatched = 0; memLock = false;
+  memoryOrder = shuffle(MEMORY_SET.map((c,i)=>({...c, idx:i})));
+  const cards = memoryOrder.map((c,i)=>`<button class="mem-card" data-i="${i}" ${done!==undefined?'disabled':''}>❓</button>`).join('');
+  return `
+  <section class="page quiz-page">
+    <span class="quiz-tag">5️⃣ Kartu Memori</span>
+    <h3>Cocokkan istilah dengan ikonnya!</h3>
+    <p class="drag-hint">Ketuk dua kartu untuk membuka. Jika istilah dan ikon cocok, kartu akan tetap terbuka.</p>
+    <div class="mem-grid" id="memGrid">${cards}</div>
+    <div class="quiz-feedback" id="memFeedback"></div>
+  </section>`;
+}
+function afterKuisMemory(){
+  if(state.answered['kuis-memory'] !== undefined){
+    document.querySelectorAll('#memGrid .mem-card').forEach((btn,i)=>{
+      btn.textContent = memoryOrder[i].content;
+      btn.classList.add('matched');
+    });
+    alreadyAnsweredNote('memFeedback', state.answered['kuis-memory']);
+    return;
+  }
+  const cards = document.querySelectorAll('#memGrid .mem-card');
+  cards.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(memLock) return;
+      const i = parseInt(btn.dataset.i, 10);
+      if(btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+      btn.classList.add('flipped');
+      btn.textContent = memoryOrder[i].content;
+      memFlipped.push(i);
+      if(memFlipped.length === 2){
+        memLock = true;
+        const [a,b] = memFlipped;
+        const cardA = memoryOrder[a], cardB = memoryOrder[b];
+        if(cardA.pairId === cardB.pairId){
+          cards[a].classList.add('matched');
+          cards[b].classList.add('matched');
+          playCorrect();
+          memMatched++;
+          memFlipped = []; memLock = false;
+          if(memMatched === MEMORY_SET.length/2){
+            finalizeAnswer('kuis-memory', true, null, [], 'memFeedback', '✅ Semua kartu berhasil dicocokkan! Kamu hebat!');
+          }
+        } else {
+          playWrong();
+          setTimeout(()=>{
+            cards[a].classList.remove('flipped'); cards[a].textContent = '❓';
+            cards[b].classList.remove('flipped'); cards[b].textContent = '❓';
+            memFlipped = []; memLock = false;
+          }, 800);
+        }
+      }
+    });
+  });
+}
+
+/* =========================================================
+   14. KUIS 6 - KUIS CEPAT (TIMER)
+========================================================= */
+let timedInterval = null;
+function renderKuisTimed(){
+  const done = state.answered['kuis-timed'];
+  return `
+  <section class="page quiz-page">
+    <span class="quiz-tag">6️⃣ Kuis Cepat ⏱️</span>
+    <h3>Jawablah sebelum waktu habis (10 detik)!</h3>
+    ${barChartHTML(FRUIT_DATA)}
+    <p class="quiz-question">Buah apa yang paling sedikit disukai?</p>
+    <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+    <div class="quiz-options" id="timedOptions">
+      ${FRUIT_DATA.map(d=>`<button class="opt-btn" data-val="${d.name}" ${done!==undefined?'disabled':''}>${d.name}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="timedFeedback"></div>
+  </section>`;
+}
+function afterKuisTimed(){
+  if(state.answered['kuis-timed'] !== undefined){
+    document.getElementById('timerFill').style.width = '0%';
+    alreadyAnsweredNote('timedFeedback', state.answered['kuis-timed']);
+    return;
+  }
+  const btns = document.querySelectorAll('#timedOptions .opt-btn');
+  const fillEl = document.getElementById('timerFill');
+  let timeLeft = 100; // persen
+  timedInterval = setInterval(()=>{
+    timeLeft -= 1;
+    fillEl.style.width = timeLeft + '%';
+    if(timeLeft <= 0){
+      clearInterval(timedInterval);
+      if(state.answered['kuis-timed'] === undefined){
+        finalizeAnswer('kuis-timed', false, null, btns, 'timedFeedback', '⏰ Waktu habis! Jawaban yang benar adalah Jeruk.');
+      }
+    }
+  }, 100);
+
+  btns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      clearInterval(timedInterval);
+      const correct = btn.dataset.val === 'Jeruk';
+      const msg = correct ? '✅ Cepat dan tepat! Jeruk paling sedikit disukai (5 anak).' : '❌ Belum tepat. Jawaban yang benar adalah Jeruk.';
+      finalizeAnswer('kuis-timed', correct, btn, btns, 'timedFeedback', msg);
+    });
+  });
+}
+function cleanupKuisTimed(){ if(timedInterval){ clearInterval(timedInterval); timedInterval = null; } }
+
+/* =========================================================
+   15. KUIS 7 - CARI GAMBAR YANG BERBEDA
+========================================================= */
+function renderKuisBeda(){
+  const done = state.answered['kuis-beda'];
+  const total = 9, diffIndex = 4;
+  let cells = '';
+  for(let i=0;i<total;i++){
+    const isDiff = i === diffIndex;
+    cells += `<button class="beda-cell" data-diff="${isDiff}" ${done!==undefined?'disabled':''}>
+      <div class="mini-bars ${isDiff?'variant':''}"><span></span><span></span><span></span></div>
+    </button>`;
+  }
+  return `
+  <section class="page quiz-page">
+    <span class="quiz-tag">7️⃣ Cari yang Berbeda 🔍</span>
+    <h3>Temukan satu ikon diagram yang berbeda dari yang lain!</h3>
+    <div class="beda-grid" id="bedaGrid">${cells}</div>
+    <div class="quiz-feedback" id="bedaFeedback"></div>
+  </section>`;
+}
+function afterKuisBeda(){
+  if(state.answered['kuis-beda'] !== undefined){ alreadyAnsweredNote('bedaFeedback', state.answered['kuis-beda']); return; }
+  const cells = document.querySelectorAll('#bedaGrid .beda-cell');
+  cells.forEach(cell=>{
+    cell.addEventListener('click', ()=>{
+      const correct = cell.dataset.diff === 'true';
+      cell.classList.add(correct ? 'pick-correct' : 'pick-wrong');
+      const msg = correct ? '✅ Tepat! Kamu menemukan ikon yang berbeda.' : '❌ Bukan itu. Coba perhatikan warna dan tinggi batangnya lagi.';
+      finalizeAnswer('kuis-beda', correct, null, cells, 'bedaFeedback', msg);
+    });
+  });
+}
+
+/* =========================================================
+   16. HALAMAN HASIL
+========================================================= */
+const TOTAL_TANTANGAN = 7;
+function renderHasil(){
+  const nilai = Math.round((state.correctCount / TOTAL_TANTANGAN) * 100);
+  const stars = nilai>=90?5 : nilai>=70?4 : nilai>=50?3 : nilai>=30?2 : 1;
+  let pesan;
+  if(nilai>=90) pesan = 'Luar biasa! Kamu benar-benar memahami Diagram Batang dan Diagram Gambar! 🏆';
+  else if(nilai>=70) pesan = 'Hebat! Pemahamanmu sudah sangat baik, sedikit lagi sempurna! 🌟';
+  else if(nilai>=50) pesan = 'Bagus! Yuk pelajari lagi bagian yang masih sulit. 👍';
+  else pesan = 'Jangan menyerah! Ayo belajar lagi dan coba kuisnya sekali lagi. 💪';
+  const starsHtml = '⭐'.repeat(stars) + '☆'.repeat(5-stars);
+  return `
+  <section class="page result-page">
+    <h2>Hasil Belajarmu, ${state.name || 'Sahabat Belajar'}!</h2>
+    <div class="result-score">${nilai}</div>
+    <div class="result-stars">${starsHtml}</div>
+    <p class="result-msg">${pesan}</p>
+    <p class="result-detail">Kamu menjawab benar ${state.correctCount} dari ${TOTAL_TANTANGAN} tantangan kuis.</p>
+    ${nilai>=80 ? '<button id="certBtn" class="start-btn">🖨️ Cetak Sertifikat</button>' : ''}
+    <br>
+    <button id="restartBtn" class="opt-btn">🔁 Ulangi dari Awal</button>
+  </section>`;
+}
+function afterHasil(){
+  const nilai = Math.round((state.correctCount / TOTAL_TANTANGAN) * 100);
+  if(nilai >= 80) launchConfetti();
+  const certBtn = document.getElementById('certBtn');
+  if(certBtn) certBtn.addEventListener('click', ()=> openCertificate(nilai));
+  document.getElementById('restartBtn').addEventListener('click', ()=>{
+    state.idx = 0; state.correctCount = 0; state.answered = {};
+    saveState();
+    goTo(0, 'prev');
+  });
+}
+
+/* Konfeti sederhana */
+function launchConfetti(){
+  const colors = ['#ff8fa3','#ffb56b','#ffe066','#95d5b2','#8ecae6','#c9a8f0'];
+  const layer = document.getElementById('confettiLayer');
+  for(let i=0;i<60;i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random()*100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration = (2.5 + Math.random()*2) + 's';
+    piece.style.animationDelay = (Math.random()*0.6) + 's';
+    layer.appendChild(piece);
+    setTimeout(()=> piece.remove(), 5000);
+  }
+}
+
+/* Sertifikat */
+function openCertificate(nilai){
+  const tanggal = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+  const card = document.getElementById('certCard');
+  card.innerHTML = `
+    <button class="cert-close" id="certCloseBtn">✕</button>
+    <div class="cert-sub">Sertifikat Penghargaan</div>
+    <h2>🏅 Media KKA SDN 2 Rancangkencono</h2>
+    <p style="font-size:13px;color:var(--ink-soft);">Diberikan kepada</p>
+    <div class="cert-name">${state.name || 'Sahabat Belajar'}</div>
+    <p class="cert-body">Atas keberhasilannya menyelesaikan pembelajaran <b>Diagram Batang dan Diagram Gambar</b> dengan nilai akhir <b>${nilai}</b>.</p>
+    <div class="cert-foot"><span>Tanggal: ${tanggal}</span><span>Bu Risa</span></div>
+    <button class="cert-print-btn" id="printBtn">🖨️ Cetak Sekarang</button>
+  `;
+  document.getElementById('certModal').classList.add('open');
+  document.body.classList.add('cert-open');
+  document.getElementById('certCloseBtn').addEventListener('click', closeCertificate);
+  document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+}
+function closeCertificate(){
+  document.getElementById('certModal').classList.remove('open');
+  document.body.classList.remove('cert-open');
+}
+
+/* =========================================================
+   17. DAFTAR LANGKAH (STEPS) & NAVIGASI SPA
+========================================================= */
+const STEPS = [
+  { id:'beranda',        group:'beranda', render:renderBeranda,       after:afterBeranda },
+  { id:'materi-batang',  group:'materi',  render:renderMateriBatang,  after:null },
+  { id:'materi-gambar',  group:'materi',  render:renderMateriGambar,  after:null },
+  { id:'perbandingan',   group:'materi',  render:renderPerbandingan,  after:null },
+  { id:'kuis-pg',        group:'kuis',    render:renderKuisPG,        after:afterKuisPG },
+  { id:'kuis-bs',        group:'kuis',    render:renderKuisBS,        after:afterKuisBS },
+  { id:'kuis-hitung',    group:'kuis',    render:renderKuisHitung,    after:afterKuisHitung },
+  { id:'kuis-drag',      group:'kuis',    render:renderKuisDrag,      after:afterKuisDrag },
+  { id:'kuis-memory',    group:'kuis',    render:renderKuisMemory,    after:afterKuisMemory },
+  { id:'kuis-timed',     group:'kuis',    render:renderKuisTimed,     after:afterKuisTimed, cleanup:cleanupKuisTimed },
+  { id:'kuis-beda',      group:'kuis',    render:renderKuisBeda,      after:afterKuisBeda },
+  { id:'hasil',          group:'hasil',   render:renderHasil,         after:afterHasil }
+];
+
+let currentCleanup = null;
+
+function goTo(newIdx, dir){
+  if(newIdx < 0 || newIdx >= STEPS.length) return;
+  if(currentCleanup){ currentCleanup(); currentCleanup = null; }
+  const direction = dir || (newIdx > state.idx ? 'next' : 'prev');
+  state.idx = newIdx;
+  saveState();
+  renderStage(direction);
+  updateChrome();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function renderStage(direction){
+  const step = STEPS[state.idx];
+  const stage = document.getElementById('stage');
+  stage.classList.remove('slide-in-next','slide-in-prev');
+  stage.innerHTML = step.render();
+  void stage.offsetWidth; // paksa reflow agar animasi berjalan ulang
+  stage.classList.add(direction === 'prev' ? 'slide-in-prev' : 'slide-in-next');
+  if(step.after) step.after();
+  if(step.cleanup) currentCleanup = step.cleanup;
+}
+
+function updateChrome(){
+  const step = STEPS[state.idx];
+  // navigasi atas
+  document.querySelectorAll('.tnav-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.group === step.group);
+  });
+  // progress bar
+  const pct = (state.idx / (STEPS.length - 1)) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = 'Langkah ' + (state.idx+1) + ' dari ' + STEPS.length;
+  // bottom nav
+  const bottomNav = document.getElementById('bottomNav');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnReset = document.getElementById('btnReset');
+  if(step.id === 'beranda'){
+    bottomNav.classList.add('hidden');
+  } else {
+    bottomNav.classList.remove('hidden');
+    btnPrev.disabled = false;
+    btnNext.style.display = (step.id === 'hasil') ? 'none' : 'inline-block';
+    btnNext.textContent = (state.idx === STEPS.length - 2) ? 'Lihat Hasil 🏁' : 'Selanjutnya ▶';
+    btnReset.style.display = (step.group === 'kuis' || step.id === 'hasil') ? 'inline-block' : 'none';
+  }
+}
+
+/* =========================================================
+   18. EVENT GLOBAL
+========================================================= */
+function attachGlobalHandlers(){
+  document.querySelectorAll('.tnav-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const group = btn.dataset.group;
+      const targetIdx = STEPS.findIndex(s => s.group === group);
+      if(targetIdx > -1) goTo(targetIdx);
+    });
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', ()=> goTo(state.idx - 1, 'prev'));
+  document.getElementById('btnNext').addEventListener('click', ()=> goTo(state.idx + 1, 'next'));
+  document.getElementById('btnReset').addEventListener('click', ()=>{
+    // Reset hanya bagian kuis, materi & nama tetap tersimpan
+    Object.keys(state.answered).forEach(key=>{
+      if(key.startsWith('kuis-')) delete state.answered[key];
+    });
+    state.correctCount = 0;
+    saveState();
+    goTo(4, 'prev'); // kembali ke kuis-pg
+  });
+
+  document.getElementById('musicBtn').addEventListener('click', function(){
+    state.musicOn = !state.musicOn;
+    saveState();
+    if(state.musicOn){
+      const c = getCtx();
+      if(c.state === 'suspended') c.resume();
+      startMusic();
+      this.textContent = '🔊';
+    } else {
+      stopMusic();
+      this.textContent = '🔈';
+    }
+  });
+
+  document.getElementById('fsBtn').addEventListener('click', ()=>{
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen().catch(()=>{});
+    } else {
+      document.exitFullscreen();
+    }
+  });
+
+  document.getElementById('certModal').addEventListener('click', (e)=>{
+    if(e.target.id === 'certModal') closeCertificate();
+  });
+}
+
+/* =========================================================
+   19. INISIALISASI
+========================================================= */
+window.addEventListener('DOMContentLoaded', ()=>{
+  loadState();
+  attachGlobalHandlers();
+  document.getElementById('musicBtn').textContent = state.musicOn ? '🔊' : '🔈';
+  renderStage('next');
+  updateChrome();
+});
+</script>
+</body>
+</html>
